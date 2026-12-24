@@ -3,7 +3,7 @@
   --ink-2: #56565c;
   --ink-3: #8c8c93;
   --line: #e9e9ec;
-  --band: #ececef;
+  --band: #e3e3e8;
   --paper: #ffffff;
   --accent: #b3412a;
   --font: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -134,7 +134,7 @@ table.lines { width: 100%; border-collapse: collapse; font-size: 15.5px; }
   .lines tr { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
   .lines td { border: 0; padding: 0; }
   .lines td.num { padding-left: 0; }
-  .lines td.bar-col { grid-column: 1 / -1; padding: 4px 0 0; }
+  .lines td.bar-col { grid-column: 1 / -1; padding: 4px 0 0; width: auto; }
   .lines td.gap { grid-column: 1 / -1; text-align: left; font-size: 14px; }
   .lines tr.prime { border-top: 1px solid #cfcfd5; }
   .lines tr.prime td { border-top: 0; }
