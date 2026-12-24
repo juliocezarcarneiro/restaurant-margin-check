@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant margin check · Julio Carneiro</title>
+<meta name="description" content="A free check for restaurant owners. Enter one month of sales and costs and see where your margin is leaking, compared with typical ranges for Canadian restaurants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="name" href="https://github.com/juliocezarcarneiro">Julio Carneiro</a>
+    <a class="gh" href="https://github.com/juliocezarcarneiro/restaurant-margin-check">View on GitHub</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Free tool for restaurant owners</p>
+      <h1>Restaurant margin check</h1>
+      <p class="lede">Enter one month of sales and costs. You will see each cost as a share of sales, how it compares with typical ranges for Canadian restaurants, and where the most money is leaking.</p>
+      <p class="small">Nothing you type leaves this page. The numbers below are an example, so replace them with yours.</p>
+    </section>
+
+    <form id="form" class="form" autocomplete="off">
+      <fieldset class="type">
+        <legend>Type of restaurant</legend>
+        <label><input type="radio" name="type" value="full" checked> Full service</label>
+        <label><input type="radio" name="type" value="quick"> Quick service or café</label>
+      </fieldset>
+
+      <div class="fields">
+        <label class="field">
+          <span class="label">Sales this month</span>
+          <span class="hint">Food and drink sales before tax</span>
+          <span class="input"><span class="cur">$</span><input inputmode="decimal" id="sales" value="80,000"></span>
+        </label>
+        <label class="field">
+          <span class="label">Food and drink cost</span>
+          <span class="hint">What you paid suppliers for what you sold</span>
+          <span class="input"><span class="cur">$</span><input inputmode="decimal" id="food" value="27,200"></span>
+        </label>
+        <label class="field">
+          <span class="label">Labour</span>
+          <span class="hint">Wages, benefits and payroll taxes, owners included if paid</span>
+          <span class="input"><span class="cur">$</span><input inputmode="decimal" id="labour" value="29,600"></span>
+        </label>
+        <label class="field">
+          <span class="label">Rent and occupancy</span>
+          <span class="hint">Rent, property tax and common area fees</span>
+          <span class="input"><span class="cur">$</span><input inputmode="decimal" id="rent" value="7,200"></span>
+        </label>
+        <label class="field">
+          <span class="label">Everything else</span>
+          <span class="hint">Utilities, card fees, delivery apps, repairs, marketing</span>
+          <span class="input"><span class="cur">$</span><input inputmode="decimal" id="other" value="12,000"></span>
+        </label>
+      </div>
+    </form>
+
+    <section class="result" aria-live="polite">
+      <div class="headline">
+        <p class="kicker">What you keep</p>
+        <p class="big" id="profitBig">$0</p>
+        <p class="sub" id="profitSub"></p>
+      </div>
+      <p class="leak" id="leak"></p>
+
+      <table class="lines">
+        <thead>
+          <tr><th>Cost</th><th class="num">Share of sales</th><th class="bar-col">Against the typical range</th><th class="num">Above range</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="small note">Prime cost is food and drink plus labour, the two costs an owner can move fastest. The shaded band on each bar is the typical range, and the mark is you.</p>
+    </section>
+
+    <section class="method">
+      <h2>How the ranges were chosen</h2>
+      <p>Each range is a published benchmark, not a rule. A fine dining room, a bakery and a busy takeout counter will sit in different places, so read a gap as a place to look first, not a verdict.</p>
+      <ul class="sources">
+        <li><span>Food and drink cost, 28 to 35% of sales, and occupancy, 5 to 10%.</span> <a href="https://pos.toasttab.com/blog/on-the-line/7-critical-restaurant-benchmarks">Toast, restaurant benchmarks</a></li>
+        <li><span>Labour, 28 to 35% for full service and 20 to 25% for quick service. Prime cost, 60 to 65% for full service and 55 to 60% for quick service.</span> <a href="https://7shifts.com/blog/restaurant-prime-cost-guide/">7shifts, prime cost guide</a></li>
+        <li><span>Net profit of 2.5% of revenue across Canadian restaurants with $30,000 to $5,000,000 in revenue, and 16.3% for the top quarter, 2024 data.</span> <a href="https://ised-isde.canada.ca/app/ixb/cis/performance/72251">Innovation, Science and Economic Development Canada, Canadian Industry Statistics</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Made by Julio Carneiro, a data analyst in Toronto. I help restaurants and small businesses find where margin leaks and what to fix first.</p>
+    <p class="links"><a href="https://github.com/juliocezarcarneiro">GitHub</a><a href="https://www.linkedin.com/in/juliocezarcarneiro/">LinkedIn</a><a href="https://github.com/juliocezarcarneiro/operations-profitability-cost-optimization">A full restaurant case study</a></p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
